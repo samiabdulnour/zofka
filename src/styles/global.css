@@ -1,0 +1,135 @@
+/* The whole look of the site is set by the handful of values below. */
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #6b6b6b;
+  --placeholder: #f1f1f1;
+
+  --font: var(--font-sans), 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Two sizes only: one for reading, one for statements and titles. */
+  --text: 1rem;
+  --text-large: clamp(1.625rem, 1.1rem + 2.2vw, 2.75rem);
+
+  /* Page margin and the gap between columns. */
+  --gutter: clamp(1rem, 0.55rem + 1.9vw, 2rem);
+  /* Space between the big blocks of a page. */
+  --section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  --page-width: 104rem;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  max-width: var(--page-width);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--text);
+  font-weight: 400;
+  line-height: 1.4;
+  font-kerning: normal;
+  font-synthesis: none;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Statements and titles. */
+.large {
+  font-size: var(--text-large);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Running text: project descriptions, the About page. */
+.prose {
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+.prose > * + * {
+  margin-top: 1em;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  padding: 0.5em 0.75em;
+  background: var(--fg);
+  color: var(--bg);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip:focus {
+  transform: none;
+}

@@ -1,0 +1,67 @@
+---
+import { site } from '../site';
+import { href } from '../lib/url';
+
+const path = Astro.url.pathname;
+const homeHref = href('/');
+const aboutHref = href('/about/');
+
+// "Work" is the home page and every project page. `current` is "page" on the
+// page itself and "true" on a page inside that section.
+const nav = [
+  {
+    label: 'Work',
+    href: homeHref,
+    current: path === homeHref ? 'page' : path.startsWith(href('/work/')) ? 'true' : undefined,
+  },
+  {
+    label: 'About',
+    href: aboutHref,
+    current: path.startsWith(aboutHref) ? 'page' : undefined,
+  },
+] as const;
+---
+
+<header class="header">
+  <a class="name" href={href('/')}>{site.name}</a>
+  <nav aria-label="Main">
+    <ul>
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.current}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--gutter);
+    padding-block: var(--gutter);
+  }
+
+  ul {
+    display: flex;
+    gap: 1.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover,
+  nav a[aria-current] {
+    text-decoration: underline;
+  }
+</style>
