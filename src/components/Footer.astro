@@ -1,0 +1,55 @@
+---
+import { site } from '../site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <p>© {year} {site.name}</p>
+  <ul>
+    <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    {
+      site.links.map((link) => (
+        <li>
+          <a href={link.href} rel="noopener">
+            {link.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5em var(--gutter);
+    margin-top: var(--section);
+    padding-block: var(--gutter);
+    color: var(--muted);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 1.5em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--fg);
+    text-decoration: underline;
+  }
+</style>

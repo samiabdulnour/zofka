@@ -1,0 +1,45 @@
+name: Deploy to GitHub Pages
+
+on:
+  # Publishes the site every time something lands on main.
+  push:
+    branches: [main]
+  # Checks that pull requests still build. Nothing is published from them.
+  pull_request:
+  # Lets you publish by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+      - name: Install, build and upload the site
+        uses: withastro/action@v6
+        env:
+          # The address the site is served from. With a custom domain,
+          # set SITE_URL to it and BASE_PATH to /
+          SITE_URL: https://samiabdulnour.github.io
+          BASE_PATH: /zofka
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

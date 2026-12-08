@@ -1,0 +1,57 @@
+---
+import { Font, fontData } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../site';
+import { href } from '../lib/url';
+import '../styles/global.css';
+
+interface Props {
+  // Page title. Left out on the home page, where the site name stands alone.
+  title?: string;
+  description?: string;
+  // Absolute or root-relative URL of an image for link previews.
+  image?: string;
+}
+
+const { title, description = site.description, image } = Astro.props;
+
+const pageTitle = title ? `${title} – ${site.name}` : `${site.name} – ${site.role}`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const imageUrl = image && Astro.site ? new URL(image, Astro.site).href : undefined;
+
+// Only the main font file is preloaded: the first one listed in astro.config.mjs.
+const mainFont = fontData['--font-sans']?.[0]?.src[0]?.url;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    {!site.launched && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
+
+    <Font cssVariable="--font-sans" />
+    {mainFont && <link rel="preload" href={mainFont} as="font" type="font/woff2" crossorigin />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

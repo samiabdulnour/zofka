@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base title="Page not found">
+  <h1 class="message large">
+    This page does not exist. <a href={href('/')}>Back to the work</a>.
+  </h1>
+</Base>
+
+<style>
+  .message {
+    max-width: 22em;
+    padding-block: calc(var(--section) / 2);
+  }
+</style>

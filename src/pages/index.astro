@@ -1,0 +1,85 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { href } from '../lib/url';
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+---
+
+<Base>
+  <h1 class="intro large">{site.intro}</h1>
+
+  <ul class="grid">
+    {
+      projects.map((project, i) => (
+        <li>
+          <a class="card" href={href(`/work/${project.id}/`)}>
+            <Image
+              src={project.data.cover}
+              alt={project.data.coverAlt}
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 720px) 50vw, 100vw"
+              loading={i < 2 ? 'eager' : 'lazy'}
+              fetchpriority={i === 0 ? 'high' : undefined}
+            />
+            <span class="caption">
+              <span class="title">{project.data.title}</span>
+              <span class="muted">
+                {project.data.category}, {project.data.year}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  .intro {
+    max-width: 22em;
+    padding-block: calc(var(--section) / 2) var(--section);
+  }
+
+  .grid {
+    display: grid;
+    gap: calc(var(--gutter) * 2) var(--gutter);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 720px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .card {
+    display: block;
+    text-decoration: none;
+  }
+
+  .card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--placeholder);
+  }
+
+  .caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1em;
+    margin-top: 0.6em;
+  }
+
+  .card:hover .title {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.2em;
+  }
+</style>
